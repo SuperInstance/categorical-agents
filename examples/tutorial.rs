@@ -13,7 +13,10 @@ fn main() {
         let sense = Capability::new("sense").with_tag("environment");
         let unit = Capability::unit();
 
-        println!("Compute capability: {} (arity={})", compute.name, compute.arity);
+        println!(
+            "Compute capability: {} (arity={})",
+            compute.name, compute.arity
+        );
         println!("Sense capability: {} (tag={:?})", sense.name, sense.tags);
         println!("Unit (identity capability): is_unit={}", unit.is_unit());
         println!();
@@ -56,8 +59,7 @@ fn main() {
         let audio = Capability::new("audio");
         let midi = Capability::new("midi");
 
-        let convert = Protocol::new("audio-to-midi", audio.clone(), midi.clone())
-            .with_cost(0.5);
+        let convert = Protocol::new("audio-to-midi", audio.clone(), midi.clone()).with_cost(0.5);
 
         println!("Protocol: {} (cost={})", convert.name, convert.cost);
         println!("  source: {}", convert.source.name);
@@ -65,7 +67,11 @@ fn main() {
 
         // Identity protocol: does nothing
         let id = Protocol::identity(&audio);
-        println!("Identity protocol: {} (is_identity={})", id.name, id.is_identity());
+        println!(
+            "Identity protocol: {} (is_identity={})",
+            id.name,
+            id.is_identity()
+        );
         println!();
     }
 
@@ -82,13 +88,23 @@ fn main() {
         let composed = f.compose(&g).expect("types must match");
         println!("f: audio → midi");
         println!("g: midi → score");
-        println!("g∘f: {} → {} (name={})", composed.source.name, composed.target.name, composed.name);
+        println!(
+            "g∘f: {} → {} (name={})",
+            composed.source.name, composed.target.name, composed.name
+        );
 
         // Tensor product of protocols
         let p1 = Protocol::new("encode", Capability::new("raw"), Capability::new("encoded"));
-        let p2 = Protocol::new("filter", Capability::new("signal"), Capability::new("filtered"));
+        let p2 = Protocol::new(
+            "filter",
+            Capability::new("signal"),
+            Capability::new("filtered"),
+        );
         let parallel = p1.tensor(&p2);
-        println!("\nParallel protocol: {} (runs both simultaneously)", parallel.name);
+        println!(
+            "\nParallel protocol: {} (runs both simultaneously)",
+            parallel.name
+        );
         println!();
     }
 
@@ -112,8 +128,11 @@ fn main() {
         cat.add_protocol(Protocol::new("analyze", audio.clone(), tensor.clone()));
         cat.add_protocol(Protocol::new("generate", tensor.clone(), midi.clone()));
 
-        println!("Category with {} capabilities, {} protocols",
-            cat.capabilities().len(), cat.protocols().len());
+        println!(
+            "Category with {} capabilities, {} protocols",
+            cat.capabilities().len(),
+            cat.protocols().len()
+        );
 
         // Find a direct protocol
         if let Some(p) = cat.find_protocol("audio", "midi") {
@@ -122,12 +141,18 @@ fn main() {
 
         // Find a path (composition of protocols)
         if let Some(path) = cat.find_path("audio", "score") {
-            println!("Path audio → score: {:?}", path.iter().map(|p| &p.name).collect::<Vec<_>>());
+            println!(
+                "Path audio → score: {:?}",
+                path.iter().map(|p| &p.name).collect::<Vec<_>>()
+            );
         }
 
         // Longer path through the graph
         if let Some(path) = cat.find_path("audio", "tensor") {
-            println!("Path audio → tensor: {:?}", path.iter().map(|p| &p.name).collect::<Vec<_>>());
+            println!(
+                "Path audio → tensor: {:?}",
+                path.iter().map(|p| &p.name).collect::<Vec<_>>()
+            );
         }
         println!();
     }
@@ -143,7 +168,10 @@ fn main() {
         functor.map_object("dev-compute", prod_cap);
         functor.map_object("dev-sense", Capability::new("prod-sense"));
 
-        functor.map_morphism("dev-compute", Protocol::identity(&Capability::new("prod-compute")));
+        functor.map_morphism(
+            "dev-compute",
+            Protocol::identity(&Capability::new("prod-compute")),
+        );
 
         if let Some(mapped) = functor.apply_capability(&dev_cap) {
             println!("Functor maps dev-compute → {}", mapped.name);

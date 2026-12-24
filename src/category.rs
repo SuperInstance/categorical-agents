@@ -137,7 +137,7 @@ mod tests {
     #[test]
     fn test_empty_category() {
         let cat = AgentCategory::new();
-        assert!(cat.capabilities().len() >= 1); // unit
+        assert!(!cat.capabilities().is_empty()); // unit
     }
 
     #[test]

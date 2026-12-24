@@ -23,7 +23,7 @@ mod composition;
 mod functor;
 mod protocol;
 
-pub use capability::Capability;
+pub use capability::{Capability, CapabilityStore};
 pub use category::AgentCategory;
 pub use composition::Composition;
 pub use functor::AgentFunctor;
