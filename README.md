@@ -78,8 +78,8 @@ let sent     = Capability::new("sent");
 let received = Capability::new("received");
 
 // Protocols: morphisms between capabilities
-let encode = Protocol::new("encode", raw, encoded).with_cost(0.5);
-let send   = Protocol::new("send", encoded, sent).with_cost(1.0);
+let encode = Protocol::new("encode", raw, encoded.clone()).with_cost(0.5);
+let send   = Protocol::new("send", encoded, sent.clone()).with_cost(1.0);
 let recv   = Protocol::new("receive", sent, received).with_cost(0.3);
 
 println!("encode: {} → {} (cost: {})", encode.source, encode.target, encode.cost);
@@ -431,7 +431,7 @@ This repo is part of the **SuperInstance** flagship ecosystem — agent-first co
 | **crates.io** | `fluxvm` | `cargo add fluxvm` |
 | **crates.io** | `ternary-science` | `cargo add ternary-science` |
 | **crates.io** | `categorical-agents` | `cargo add categorical-agents` |
-| **npm** | `flux-js` | `npm install flux-js` *(coming soon)* |
+| **npm** | `flux-js` | not yet published |
 
 ### Philosophy & Architecture
 

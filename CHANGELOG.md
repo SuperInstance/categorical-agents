@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.1.1]
+
+### Fixed
+- `CapabilityStore` is exported from the crate root, as the README and API table already said.
+- README protocol example no longer moves a value it uses again.
+
 ## [0.1.0] - 2025-01-01
 
 ### Added
