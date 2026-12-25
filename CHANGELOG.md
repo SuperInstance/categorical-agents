@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.1.3] - 2026-12-25
+
+### Documentation
+
+- README: one install section pointing at the current version, and a version history.
+
 ## [0.1.2] - 2026-12-25
 
 ### Documentation
