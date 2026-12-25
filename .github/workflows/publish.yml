@@ -39,6 +39,7 @@ jobs:
       # The release notes are the changelog a visitor reads, and they do not
       # need a registry token, so this happens either way.
       - name: Create the GitHub release
+        if: always()
         uses: softprops/action-gh-release@v2
         with:
           generate_release_notes: true
