@@ -4,6 +4,30 @@
 [![CI](https://github.com/SuperInstance/categorical-agents/actions/workflows/ci.yml/badge.svg)](https://github.com/SuperInstance/categorical-agents/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
+## Install
+
+```sh
+cargo add categorical-agents
+```
+
+or in Cargo.toml:
+
+```toml
+[dependencies]
+categorical-agents = "0.1.2"
+```
+
+Latest release: **0.1.2** — [docs.rs](https://docs.rs/categorical-agents) · [source](https://github.com/SuperInstance/categorical-agents) · [CHANGELOG](CHANGELOG.md)
+
+## Version history
+
+| Version | Released | What changed |
+|---|---|---|
+| 0.1.2 | 2026-12-25 | Released 2026-12-25. |
+| 0.1.1 | 2026-12-25 | `CapabilityStore` is exported from the crate root, as the README and API table already said. README protocol example no longer moves a value |
+| 0.1.0 | 2026-07-12 | Capability type: agent capabilities as category objects AgentCategory: symmetric monoidal category with tensor products |
+
+
 Composition of agents follows the same laws as composition of functions. You can reason about your fleet the same way you reason about your code.
 
 ## Quick Start
