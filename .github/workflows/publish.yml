@@ -6,9 +6,10 @@ on:
 jobs:
   crates:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
-      - uses: actions-rust-lang/setup-rust-toolchain@v1
+      - uses: dtolnay/rust-toolchain@stable
 
       # The registry token is a repository secret. Without it there is nothing
       # to publish with, so the run reports that and skips rather than failing.
@@ -35,6 +36,13 @@ jobs:
             echo "$name $version is already on crates.io; not publishing again."
             echo "skip=true" >> "$GITHUB_OUTPUT"
 
-      - name: Publish
-        if: steps.published.outputs.skip != 'true'
+      # The release notes are the changelog a visitor reads, and they do not
+      # need a registry token, so this happens either way.
+      - name: Create the GitHub release
+        uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
+
+      - name: Publish to crates.io
+        if: steps.token.outputs.skip != 'true' && steps.published.outputs.skip != 'true'
         run: cargo publish --token ${{ secrets.CARGO_REGISTRY_TOKEN }}
