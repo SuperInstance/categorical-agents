@@ -30,7 +30,7 @@ jobs:
         run: |
           name=$(sed -n 's/^name = "\(.*\)"/\1/p' Cargo.toml | head -1)
           version="${GITHUB_REF_NAME#v}"
-          code=$(curl -s -o /dev/null -w "%{http_code}" "https://crates.io/api/v1/crates/$name/$version")
+          code=$(curl -s -H "User-Agent: crate-publish-check" -o /dev/null -w "%{http_code}" "https://crates.io/api/v1/crates/$name/$version")
           if [ "$code" = "200" ]; then
             echo "$name $version is already on crates.io; not publishing again."
             echo "skip=true" >> "$GITHUB_OUTPUT"
